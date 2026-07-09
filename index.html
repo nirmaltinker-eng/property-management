@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropSync - Real-Time Rental Operations Platform</title>
+  <meta name="description" content="Real-time property rental, maintenance and amenity management platform for tenants, owners and property teams.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#dashboard" aria-label="PropSync home">
+      <span class="brand-mark"><i class="fa-solid fa-building-shield"></i></span>
+      <span>PropSync<small>Rental operations</small></span>
+    </a>
+    <nav class="main-nav" data-nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#maintenance">Maintenance</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#properties">Properties</a>
+      <a href="#documentation">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <div class="role-switch" aria-label="Role switch">
+        <button class="role-btn active" type="button" data-role="tenant">Tenant</button>
+        <button class="role-btn" type="button" data-role="owner">Owner</button>
+      </div>
+      <button class="primary-btn compact" type="button" data-open-modal="loginModal"><i class="fa-solid fa-lock"></i> Login</button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow"><i class="fa-solid fa-signal"></i> Real-time rental management</span>
+        <h1>Manage maintenance, amenities and rental operations in one place.</h1>
+        <p>A centralized platform for tenants and owners with live request tracking, conflict-free amenity booking and transparent property dashboards.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#maintenance"><i class="fa-solid fa-screwdriver-wrench"></i> Create request</a>
+          <a class="ghost-btn" href="#amenities"><i class="fa-solid fa-calendar-check"></i> Book amenity</a>
+        </div>
+      </div>
+      <div class="hero-dashboard" id="heroDashboard"></div>
+    </section>
+
+    <section class="page-section dashboard-section" id="dashboard">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow dark">Live dashboard</span>
+          <h2>Operations overview</h2>
+        </div>
+        <div class="status-live"><span></span> Live local updates</div>
+      </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
+      <div class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div><h3>Maintenance status</h3><p>Pending, in-progress and completed request visibility.</p></div>
+            <button class="small-btn" type="button" data-open-modal="requestModal"><i class="fa-solid fa-plus"></i> New request</button>
+          </div>
+          <div id="maintenanceBoard" class="status-board"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <div><h3>Amenity usage</h3><p>Bookings, availability and conflict prevention.</p></div>
+            <button class="small-btn" type="button" data-open-modal="bookingModal"><i class="fa-solid fa-calendar-plus"></i> New booking</button>
+          </div>
+          <div id="amenityUsage" class="usage-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section alt" id="maintenance">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow dark">Maintenance management</span>
+          <h2>Track every issue from request to resolution.</h2>
+        </div>
+        <button class="primary-btn" type="button" data-open-modal="requestModal"><i class="fa-solid fa-plus"></i> Create request</button>
+      </div>
+      <div class="toolbar">
+        <button class="filter-chip active" type="button" data-status-filter="all">All</button>
+        <button class="filter-chip" type="button" data-status-filter="Pending">Pending</button>
+        <button class="filter-chip" type="button" data-status-filter="In Progress">In Progress</button>
+        <button class="filter-chip" type="button" data-status-filter="Completed">Completed</button>
+      </div>
+      <div id="requestTable" class="table-card"></div>
+    </section>
+
+    <section class="page-section" id="amenities">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow dark">Amenity management</span>
+          <h2>Book shared spaces with defined check-in and check-out.</h2>
+        </div>
+        <button class="primary-btn" type="button" data-open-modal="bookingModal"><i class="fa-solid fa-calendar-check"></i> Book amenity</button>
+      </div>
+      <div id="amenityCards" class="amenity-grid"></div>
+      <div class="panel booking-panel">
+        <div class="panel-head">
+          <div><h3>Upcoming bookings</h3><p>Conflict-free reservations with time-window tracking.</p></div>
+          <button class="small-btn" type="button" data-clear-bookings><i class="fa-solid fa-rotate-left"></i> Reset demo</button>
+        </div>
+        <div id="bookingList" class="booking-list"></div>
+      </div>
+    </section>
+
+    <section class="page-section alt" id="properties">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow dark">Rental properties</span>
+          <h2>Centralized property information.</h2>
+        </div>
+      </div>
+      <div id="propertyGrid" class="property-grid"></div>
+    </section>
+
+    <section class="page-section docs-section" id="documentation">
+      <div>
+        <span class="eyebrow dark">Deliverables</span>
+        <h2>Project documentation included.</h2>
+        <p>The project includes a PRD and technical documentation matching the provided problem statement, functional scope, KPIs and future enhancement plan.</p>
+      </div>
+      <div class="doc-actions">
+        <a class="primary-btn" href="docs/PRD.md"><i class="fa-solid fa-file-lines"></i> Open PRD</a>
+        <a class="small-btn" href="docs/TECHNICAL.md"><i class="fa-solid fa-code"></i> Technical docs</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><a class="brand footer-brand" href="#dashboard"><span class="brand-mark"><i class="fa-solid fa-building-shield"></i></span><span>PropSync<small>Rental operations</small></span></a><p>Internship-ready web platform for rental, maintenance and amenity operations.</p></div>
+    <div><h3>Modules</h3><a href="#maintenance">Maintenance</a><a href="#amenities">Amenities</a><a href="#dashboard">Dashboard</a></div>
+    <div><h3>Docs</h3><a href="docs/PRD.md">PRD</a><a href="docs/TECHNICAL.md">Technical</a></div>
+    <div><h3>Phase 2</h3><p>Payments, push notifications, mobile apps, analytics and IoT integrations.</p></div>
+  </footer>
+
+  <div class="modal" id="loginModal" aria-hidden="true"><div class="modal-panel"><button class="icon-btn modal-close" type="button" data-close-modal><i class="fa-solid fa-xmark"></i></button><h2>Secure login</h2><form class="form-grid" data-demo-submit="Logged in successfully."><div class="field"><label>Email</label><input type="email" required placeholder="tenant@example.com"></div><div class="field"><label>Password</label><input type="password" required placeholder="••••••••"></div><button class="primary-btn" type="submit">Login</button><p class="form-status"></p></form></div></div>
+  <div class="modal" id="requestModal" aria-hidden="true"><div class="modal-panel"><button class="icon-btn modal-close" type="button" data-close-modal><i class="fa-solid fa-xmark"></i></button><h2>Create maintenance request</h2><form class="form-grid" id="requestForm"><div class="field"><label>Property</label><select name="propertyId" required></select></div><div class="field"><label>Issue category</label><select name="category"><option>Plumbing</option><option>Electrical</option><option>Appliance</option><option>Cleaning</option><option>Security</option></select></div><div class="field"><label>Issue description</label><textarea name="description" required placeholder="Describe the problem"></textarea></div><button class="primary-btn" type="submit">Submit request</button><p class="form-status"></p></form></div></div>
+  <div class="modal" id="bookingModal" aria-hidden="true"><div class="modal-panel"><button class="icon-btn modal-close" type="button" data-close-modal><i class="fa-solid fa-xmark"></i></button><h2>Book amenity</h2><form class="form-grid" id="bookingForm"><div class="field"><label>Amenity</label><select name="amenityId" required></select></div><div class="field"><label>Date</label><input name="date" type="date" required></div><div class="field split"><div><label>Check-in</label><input name="checkIn" type="time" required></div><div><label>Check-out</label><input name="checkOut" type="time" required></div></div><button class="primary-btn" type="submit">Check availability & book</button><p class="form-status"></p></form></div></div>
+  <div class="modal" id="requestDetailModal" aria-hidden="true"><div class="modal-panel large" id="requestDetailPanel"></div></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
